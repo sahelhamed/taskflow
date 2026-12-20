@@ -1,75 +1,118 @@
-# React + TypeScript + Vite
+# TaskFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A task management application built with React, TypeScript, Zustand, and Tailwind CSS.
 
-Currently, two official plugins are available:
+TaskFlow is a frontend practice project focused on building a clean and maintainable React application while exploring practical state management patterns with Zustand.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Create tasks with a title, description, and priority.
+- View all tasks in a dashboard.
+- Change task status (To Do, In Progress, Done).
+- Delete tasks.
+- Track total, completed, and remaining tasks.
+- Toggle the sidebar.
+- Manage application UI state with Zustand.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **React** – UI development
+- **TypeScript** – Static typing
+- **Vite** – Development environment and build tool
+- **Zustand** – Global state management
+- **Tailwind CSS** – Styling
+- **Lucide React** – Icons
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project Structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── components/
+│   └── layout/
+│       └── Sidebar.tsx
+├── features/
+│   └── tasks/
+│       ├── components/
+│       │   ├── AddTaskModal.tsx
+│       │   └── TaskList.tsx
+│       ├── store/
+│       │   └── task.store.ts
+│       └── types/
+│           └── task.types.ts
+├── pages/
+│   └── DashboardPage.tsx
+├── store/
+│   └── ui.store.ts
+├── App.tsx
+├── index.css
+└── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js
+- npm
 
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sahelhamed/taskflow.git
 ```
+
+Navigate to the project directory:
+
+```bash
+cd taskflow
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite in your browser.
+
+### Production Build
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+## State Management
+
+TaskFlow uses Zustand to manage application state through two separate stores:
+
+- **Task Store:** Manages task data and task-related actions, including adding, deleting, and changing task status.
+- **UI Store:** Manages interface state, including sidebar visibility and the Add Task modal.
+
+This separation keeps task-related state independent from UI state and helps maintain a clear application structure.
+
+## Current Limitations
+
+- Tasks are currently stored in memory and are not persisted after a page refresh.
+- The application currently uses local state management without a backend API.
+
+## Future Improvements
+
+- Edit existing tasks.
+- Persist tasks using local storage or a backend API.
+- Add task filtering and search.
+- Improve accessibility and responsive behavior.
+- Add unit and end-to-end tests.
+
+## License
+
+This project is open-source and available under the [MIT License](LICENSE).
