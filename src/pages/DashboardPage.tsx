@@ -1,4 +1,5 @@
 
+import { PanelLeftOpen } from 'lucide-react';
 import { useTaskStore } from '../features/tasks/store/task.store';
 import TaskList from '../features/tasks/components/TaskList';
 import AddTaskModal from '../features/tasks/components/AddTaskModal';
@@ -33,12 +34,17 @@ export default function DashboardPage() {
 
         <main className="min-w-0 flex-1 px-6 py-10">
           <header className="mb-10 flex items-center gap-4">
-            <button
-              onClick={toggleSidebar}
-              className="rounded-lg bg-white px-4 py-2"
-            >
-              {isSidebarOpen ? 'Close Sidebar' : 'Open Sidebar'}
-            </button>
+            {!isSidebarOpen && (
+              <button
+                type="button"
+                onClick={toggleSidebar}
+                aria-label="Open sidebar"
+                title="Open sidebar"
+                className="shrink-0 rounded-lg bg-white p-3 text-[#34483B] shadow-sm transition hover:bg-gray-100"
+              >
+                <PanelLeftOpen size={20} />
+              </button>
+            )}
 
             <div>
               <h1 className="text-3xl font-bold">TaskFlow</h1>
