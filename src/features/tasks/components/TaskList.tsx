@@ -61,9 +61,9 @@ export default function TaskList() {
       {tasks.map((task) => (
         <article
           key={task.id}
-          className="rounded-xl border border-gray-100 bg-white p-5 transition duration-200 hover:border-[#34483B]/20 hover:shadow-md"
+          className="rounded-xl border border-gray-100 bg-white p-4 transition duration-200 hover:border-[#34483B]/20 hover:shadow-md sm:p-5"
         >
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
             <div className="min-w-0 flex-1">
               <h3
                 className={`break-words text-base font-semibold ${
@@ -95,39 +95,41 @@ export default function TaskList() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
+            <div className="flex items-center justify-between gap-2 border-t border-gray-100 pt-3 sm:shrink-0 sm:justify-start sm:border-0 sm:pt-0">
               <select
                 value={task.status}
                 onChange={(e) =>
                   changeStatus(task.id, e.target.value as TaskStatus)
                 }
                 aria-label={`Change status of ${task.title}`}
-                className={`min-w-0 rounded-lg border-0 px-3 py-2 text-xs font-medium outline-none ring-1 ring-inset ring-transparent focus:ring-[#34483B]/30 ${statusStyles[task.status]}`}
+                className={`max-w-full rounded-lg border-0 px-3 py-2.5 text-xs font-medium outline-none ring-1 ring-inset ring-transparent focus:ring-[#34483B]/30 ${statusStyles[task.status]}`}
               >
                 <option value="todo">To Do</option>
                 <option value="in-progress">In Progress</option>
                 <option value="done">Done</option>
               </select>
 
-              <button
-                type="button"
-                onClick={() => openEditTaskModal(task.id)}
-                aria-label={`Edit ${task.title}`}
-                title="Edit task"
-                className="rounded-lg p-2 text-gray-400 transition hover:bg-blue-50 hover:text-blue-600"
-              >
-                <Pencil size={17} />
-              </button>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => openEditTaskModal(task.id)}
+                  aria-label={`Edit ${task.title}`}
+                  title="Edit task"
+                  className="rounded-lg p-2.5 text-gray-400 transition hover:bg-blue-50 hover:text-blue-600"
+                >
+                  <Pencil size={17} />
+                </button>
 
-              <button
-                type="button"
-                onClick={() => openDeleteConfirmation(task.id)}
-                aria-label={`Delete ${task.title}`}
-                title="Delete task"
-                className="rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-500"
-              >
-                <Trash2 size={17} />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => openDeleteConfirmation(task.id)}
+                  aria-label={`Delete ${task.title}`}
+                  title="Delete task"
+                  className="rounded-lg p-2.5 text-gray-400 transition hover:bg-red-50 hover:text-red-500"
+                >
+                  <Trash2 size={17} />
+                </button>
+              </div>
             </div>
           </div>
         </article>
