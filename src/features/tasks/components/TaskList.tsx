@@ -26,19 +26,16 @@ const statusStyles: Record<TaskStatus, string> = {
   done: 'bg-[#E5F1E8] text-[#43845B]',
 };
 
-const statusLabels: Record<TaskStatus, string> = {
-  todo: 'To Do',
-  'in-progress': 'In Progress',
-  done: 'Done',
-};
-
 export default function TaskList() {
   const tasks = useTaskStore((state) => state.tasks);
-  const deleteTask = useTaskStore((state) => state.deleteTask);
   const changeStatus = useTaskStore((state) => state.changeStatus);
 
   const openEditTaskModal = useUIStore(
     (state) => state.openEditTaskModal
+  );
+
+  const openDeleteConfirmation = useUIStore(
+    (state) => state.openDeleteConfirmation
   );
 
   if (tasks.length === 0) {
@@ -102,10 +99,7 @@ export default function TaskList() {
               <select
                 value={task.status}
                 onChange={(e) =>
-                  changeStatus(
-                    task.id,
-                    e.target.value as TaskStatus
-                  )
+                  changeStatus(task.id, e.target.value as TaskStatus)
                 }
                 aria-label={`Change status of ${task.title}`}
                 className={`min-w-0 rounded-lg border-0 px-3 py-2 text-xs font-medium outline-none ring-1 ring-inset ring-transparent focus:ring-[#34483B]/30 ${statusStyles[task.status]}`}
@@ -127,7 +121,7 @@ export default function TaskList() {
 
               <button
                 type="button"
-                onClick={() => deleteTask(task.id)}
+                onClick={() => openDeleteConfirmation(task.id)}
                 aria-label={`Delete ${task.title}`}
                 title="Delete task"
                 className="rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-500"

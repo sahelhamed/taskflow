@@ -10,6 +10,7 @@ import { useTaskStore } from '../features/tasks/store/task.store';
 import TaskList from '../features/tasks/components/TaskList';
 import AddTaskModal from '../features/tasks/components/AddTaskModal';
 import EditTaskModal from '../features/tasks/components/EditTaskModal';
+import DeleteConfirmationModal from '../features/tasks/components/DeleteConfirmationModal';
 import Sidebar from '../components/layout/Sidebar';
 import { useUIStore } from '../store/ui.store';
 
@@ -113,6 +114,7 @@ export default function DashboardPage() {
 
       <AddTaskModal />
       <EditTaskModal key={editingTaskId ?? 'closed'} />
+      <DeleteConfirmationModal />
     </>
   );
 }
