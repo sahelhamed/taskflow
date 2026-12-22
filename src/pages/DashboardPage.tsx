@@ -2,6 +2,7 @@
 import { useTaskStore } from '../features/tasks/store/task.store';
 import TaskList from '../features/tasks/components/TaskList';
 import AddTaskModal from '../features/tasks/components/AddTaskModal';
+import EditTaskModal from '../features/tasks/components/EditTaskModal';
 import Sidebar from '../components/layout/Sidebar';
 import { useUIStore } from '../store/ui.store';
 
@@ -11,13 +12,14 @@ export default function DashboardPage() {
   const isSidebarOpen = useUIStore(
     (state) => state.isSidebarOpen
   );
-
   const toggleSidebar = useUIStore(
     (state) => state.toggleSidebar
   );
-
   const openAddTaskModal = useUIStore(
     (state) => state.openAddTaskModal
+  );
+  const editingTaskId = useUIStore(
+    (state) => state.editingTaskId
   );
 
   const completedTasks = tasks.filter(
@@ -27,11 +29,9 @@ export default function DashboardPage() {
   return (
     <>
       <div className="flex min-h-screen bg-[#F5F1E8] text-[#34483B]">
-
         <Sidebar />
 
         <main className="min-w-0 flex-1 px-6 py-10">
-
           <header className="mb-10 flex items-center gap-4">
             <button
               onClick={toggleSidebar}
@@ -50,12 +50,7 @@ export default function DashboardPage() {
 
           <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <StatCard label="Total Tasks" value={tasks.length} />
-
-            <StatCard
-              label="Completed"
-              value={completedTasks}
-            />
-
+            <StatCard label="Completed" value={completedTasks} />
             <StatCard
               label="Remaining"
               value={tasks.length - completedTasks}
@@ -65,7 +60,6 @@ export default function DashboardPage() {
           <section className="mb-8 flex items-center justify-between rounded-2xl bg-white p-6">
             <div>
               <h2 className="text-lg font-semibold">My Tasks</h2>
-
               <p className="mt-1 text-sm text-gray-500">
                 Manage your daily tasks.
               </p>
@@ -86,11 +80,11 @@ export default function DashboardPage() {
 
             <TaskList />
           </section>
-
         </main>
       </div>
 
       <AddTaskModal />
+      <EditTaskModal key={editingTaskId ?? 'closed'} />
     </>
   );
 }
