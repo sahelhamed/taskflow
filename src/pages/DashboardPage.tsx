@@ -1,5 +1,11 @@
 
-import { PanelLeftOpen } from 'lucide-react';
+import {
+  PanelLeftOpen,
+  ListTodo,
+  CheckCircle2,
+  Clock3,
+} from 'lucide-react';
+
 import { useTaskStore } from '../features/tasks/store/task.store';
 import TaskList from '../features/tasks/components/TaskList';
 import AddTaskModal from '../features/tasks/components/AddTaskModal';
@@ -26,6 +32,8 @@ export default function DashboardPage() {
   const completedTasks = tasks.filter(
     (task) => task.status === 'done'
   ).length;
+
+  const remainingTasks = tasks.length - completedTasks;
 
   return (
     <>
@@ -54,12 +62,26 @@ export default function DashboardPage() {
             </div>
           </header>
 
-          <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <StatCard label="Total Tasks" value={tasks.length} />
-            <StatCard label="Completed" value={completedTasks} />
+          <section className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <StatCard
+              label="Total Tasks"
+              value={tasks.length}
+              icon={<ListTodo size={22} />}
+              iconClass="bg-[#E8EFE9] text-[#34483B]"
+            />
+
+            <StatCard
+              label="Completed"
+              value={completedTasks}
+              icon={<CheckCircle2 size={22} />}
+              iconClass="bg-[#E5F1E8] text-[#43845B]"
+            />
+
             <StatCard
               label="Remaining"
-              value={tasks.length - completedTasks}
+              value={remainingTasks}
+              icon={<Clock3 size={22} />}
+              iconClass="bg-[#F5E9DF] text-[#B77B5B]"
             />
           </section>
 
@@ -73,7 +95,7 @@ export default function DashboardPage() {
 
             <button
               onClick={openAddTaskModal}
-              className="rounded-xl bg-[#34483B] px-5 py-3 text-white hover:bg-[#26372D]"
+              className="rounded-xl bg-[#34483B] px-5 py-3 text-white transition hover:bg-[#26372D]"
             >
               + Add Task
             </button>
@@ -98,13 +120,31 @@ export default function DashboardPage() {
 interface StatCardProps {
   label: string;
   value: number;
+  icon: React.ReactNode;
+  iconClass: string;
 }
 
-function StatCard({ label, value }: StatCardProps) {
+function StatCard({
+  label,
+  value,
+  icon,
+  iconClass,
+}: StatCardProps) {
   return (
-    <div className="rounded-2xl bg-white p-6">
-      <p className="text-sm text-gray-500">{label}</p>
-      <p className="mt-3 text-3xl font-bold">{value}</p>
+    <div className="rounded-2xl border border-[#34483B]/5 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md">
+      <div className="flex items-center justify-between">
+        <p className="text-sm font-medium text-gray-500">
+          {label}
+        </p>
+
+        <div className={`rounded-xl p-3 ${iconClass}`}>
+          {icon}
+        </div>
+      </div>
+
+      <p className="mt-5 text-3xl font-bold text-[#34483B]">
+        {value}
+      </p>
     </div>
   );
 }
