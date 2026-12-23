@@ -1,8 +1,10 @@
+
+
 # TaskFlow
 
-A task management application built with React, TypeScript, Zustand, and Tailwind CSS.
+A responsive task management application built with **React, TypeScript, Zustand, and Tailwind CSS**.
 
-TaskFlow is a frontend practice project focused on building a clean and maintainable React application while exploring practical state management patterns with Zustand.
+TaskFlow is a frontend portfolio project focused on building a maintainable React application and demonstrating practical state management patterns with Zustand.
 
 ## Live Demo
 
@@ -11,13 +13,14 @@ TaskFlow is a frontend practice project focused on building a clean and maintain
 ## Features
 
 - Create tasks with a title, description, and priority.
-- View all tasks in a dashboard.
+- View and manage tasks from a dashboard.
 - Edit existing tasks.
-- Change task status (To Do, In Progress, Done).
-- Delete tasks.
+- Change task status: To Do, In Progress, and Done.
+- Delete tasks with a confirmation modal.
 - Track total, completed, and remaining tasks.
-- Toggle the sidebar.
-- Manage application state with Zustand.
+- Persist tasks across page refreshes using browser local storage.
+- Responsive sidebar with desktop and mobile layouts.
+- Manage application and UI state with separate Zustand stores.
 
 ## Tech Stack
 
@@ -25,8 +28,18 @@ TaskFlow is a frontend practice project focused on building a clean and maintain
 - **TypeScript** – Static typing
 - **Vite** – Development environment and build tool
 - **Zustand** – Global state management
+- **Zustand Persist Middleware** – Local state persistence
 - **Tailwind CSS** – Styling
 - **Lucide React** – Icons
+
+## State Management
+
+TaskFlow uses Zustand with two separate stores:
+
+- **Task Store:** Manages task data and actions, including creating, editing, deleting, and changing task status. The persist middleware saves task data in browser local storage.
+- **UI Store:** Manages interface state, including sidebar visibility and the Add, Edit, and Delete Confirmation modals.
+
+Separating task data from UI state keeps the application organized and makes state management easier to maintain.
 
 ## Project Structure
 
@@ -40,6 +53,7 @@ src/
 │       ├── components/
 │       │   ├── AddTaskModal.tsx
 │       │   ├── EditTaskModal.tsx
+│       │   ├── DeleteConfirmationModal.tsx
 │       │   └── TaskList.tsx
 │       ├── store/
 │       │   └── task.store.ts
@@ -91,34 +105,26 @@ Open the local URL provided by Vite in your browser.
 
 ### Production Build
 
-To create a production build:
-
 ```bash
 npm run build
 ```
 
-## State Management
+### Lint
 
-TaskFlow uses Zustand to manage application state through two separate stores:
-
-- **Task Store:** Manages task data and task-related actions, including adding, editing, deleting, and changing task status.
-- **UI Store:** Manages interface state, including sidebar visibility and Add Task and Edit Task modal visibility.
-
-This separation keeps task-related state independent from UI state and helps maintain a clear application structure.
+```bash
+npm run lint
+```
 
 ## Current Limitations
 
-- Tasks are currently stored in memory and are not persisted after a page refresh.
-- The application currently uses client-side state management without a backend API.
+- Task data is stored locally in the browser using local storage.
+- There is no backend API, database, or user authentication.
+- Tasks are not synchronized across different browsers or devices.
 
 ## Future Improvements
 
-- Persist tasks using local storage or a backend API.
 - Add task filtering and search.
-- Improve responsive design and accessibility.
-- Add unit and end-to-end tests.
-- Improve dashboard UI and user experience.
+- Integrate a backend API and database.
+- Add user authentication.
+- Introduce task due dates and additional task management features.
 
-## License
-
-This project is open-source and available under the MIT License.
