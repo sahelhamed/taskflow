@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   Clock3,
 } from 'lucide-react';
-
 import { useTaskStore } from '../features/tasks/store/task.store';
 import TaskList from '../features/tasks/components/TaskList';
 import AddTaskModal from '../features/tasks/components/AddTaskModal';
@@ -91,7 +90,8 @@ export default function DashboardPage() {
             </div>
           </header>
 
-          <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
+          {/* Dashboard statistics */}
+          <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             <StatCard
               label="Total Tasks"
               value={tasks.length}
@@ -114,6 +114,7 @@ export default function DashboardPage() {
             />
           </section>
 
+          {/* Tasks header */}
           <section className="mb-8 flex flex-col gap-4 rounded-2xl bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div>
               <h2 className="text-lg font-semibold">My Tasks</h2>
@@ -131,11 +132,11 @@ export default function DashboardPage() {
             </button>
           </section>
 
+          {/* Task list */}
           <section className="rounded-2xl bg-white p-4 sm:p-6">
             <h2 className="mb-6 text-lg font-semibold">
               Task List
             </h2>
-
             <TaskList />
           </section>
         </main>
