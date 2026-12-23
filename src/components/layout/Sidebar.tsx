@@ -38,7 +38,9 @@ export default function Sidebar({
         }`}
       >
         <div className="mb-10 flex items-center justify-between">
-          <h2 className="text-xl font-bold">TaskFlow</h2>
+          <h2 className="text-xl font-bold text-white">
+            TaskFlow
+          </h2>
 
           <button
             type="button"
@@ -51,25 +53,15 @@ export default function Sidebar({
           </button>
         </div>
 
-        <nav className="space-y-4">
-          <p
+        <nav>
+          <button
+            type="button"
             onClick={onCloseMobile}
-            className="cursor-pointer rounded-lg bg-white/10 p-3"
+            aria-current="page"
+            className="w-full cursor-pointer rounded-lg bg-white/10 p-3 text-left"
           >
             Dashboard
-          </p>
-          <p
-            onClick={onCloseMobile}
-            className="cursor-pointer rounded-lg p-3 hover:bg-white/10"
-          >
-            My Tasks
-          </p>
-          <p
-            onClick={onCloseMobile}
-            className="cursor-pointer rounded-lg p-3 hover:bg-white/10"
-          >
-            Settings
-          </p>
+          </button>
         </nav>
       </aside>
 
@@ -96,16 +88,13 @@ export default function Sidebar({
             </button>
           </div>
 
-          <nav className="space-y-4">
-            <p className="cursor-pointer rounded-lg bg-white/10 p-3">
+          <nav>
+            <div
+              aria-current="page"
+              className="cursor-pointer rounded-lg bg-white/10 p-3"
+            >
               Dashboard
-            </p>
-            <p className="cursor-pointer rounded-lg p-3 hover:bg-white/10">
-              My Tasks
-            </p>
-            <p className="cursor-pointer rounded-lg p-3 hover:bg-white/10">
-              Settings
-            </p>
+            </div>
           </nav>
         </div>
       </aside>
